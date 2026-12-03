@@ -42,6 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,"Segoe U
 .gb input[type=email]{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px Hind,sans-serif}
 .gb input[type=email]:focus{outline:2px solid var(--br);border-color:var(--br)}
 .gi{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gi .w{grid-column:1/-1}
 .gi legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
 .gi label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;line-height:1.2;cursor:pointer}
 .gi label:has(input:checked){border-color:var(--br);background:#ecf5f2;color:var(--br);font-weight:600}
@@ -260,6 +261,7 @@ a{color:var(--br)}
    <label><input type="checkbox" value="¿Cuánto vale mi propiedad?">Tasar mi propiedad</label>
    <label><input type="checkbox" value="Quiero comprar">Quiero comprar</label>
    <label><input type="checkbox" value="Inversiones">Inversiones</label>
+   <label class="w"><input type="checkbox" value="Recibir información de mercado">Recibir información de mercado</label>
   </fieldset>
   <input type="text" name="web" id="gt-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
   <label class="gok"><input type="checkbox" id="gt-ok" required><span>Acepto recibir novedades por email y el tratamiento de mis datos según la Ley 25.326 de Protección de Datos Personales. *</span></label>
