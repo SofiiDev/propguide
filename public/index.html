@@ -817,6 +817,7 @@ function renderTopnav(){
     <nav class="tn-links" aria-label="Secciones">
       <a href="/"${ALQ ? "" : ' aria-current="page"'}>Propiedades en venta</a>
       <a href="/alquiler"${ALQ ? ' aria-current="page"' : ""}>En alquiler</a>
+      <a href="/mercado">Mercado</a>
     </nav>
     <div class="tn-agent">${avatar("tn-av")}<span><b>${CFG.nombre}</b><small>Asesora inmobiliaria</small></span>
       <a class="tn-cta" href="${wa}" target="_blank" rel="noopener">${ICON.wa}Contactame</a></div>
@@ -831,7 +832,7 @@ function renderHero(){
     <p class="hero-ds">${ALQ ? "Departamentos, casas y oficinas en alquiler, con fotos, video y tour 360°." : "Departamentos, casas, PH y desarrollos seleccionados, con fotos, video y tour 360°."}</p><h1>${tituloOp()}</h1>${subtituloOp() ? `<p class="hero-sub">${subtituloOp()}</p>` : ""}
     <aside class="hero-agent">${avatar("ha-av")}<div><b>${CFG.nombre}</b><small>${CFG.rol || ""}</small></div>
       <a class="btn btn-wa" href="https://wa.me/${WA()}?text=${encodeURIComponent(msgHablemos("inicio"))}" target="_blank" rel="noopener">${ICON.wa}Escribime</a></aside>
-    <nav class="op-sw" aria-label="Venta o alquiler"><a href="/"${ALQ ? "" : ' aria-current="page"'}>En venta</a><a href="/alquiler"${ALQ ? ' aria-current="page"' : ""}>En alquiler</a></nav>`;
+    <nav class="op-sw" aria-label="Secciones"><a href="/"${ALQ ? "" : ' aria-current="page"'}>En venta</a><a href="/alquiler"${ALQ ? ' aria-current="page"' : ""}>En alquiler</a><a href="/mercado">Mercado</a></nav>`;
 }
 
 let PROPIEDADES = [];   // las de esta página (venta o alquiler)

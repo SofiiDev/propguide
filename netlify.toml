@@ -20,6 +20,12 @@
   to = "/index.html"
   status = 200
 
+# Informe de mercado (link para Linktree): tudominio.com/mercado
+[[redirects]]
+  from = "/mercado"
+  to = "/mercado.html"
+  status = 200
+
 # El panel no tiene que aparecer en Google
 [[headers]]
   for = "/admin*"
