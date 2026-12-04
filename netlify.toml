@@ -26,6 +26,11 @@
   to = "/mercado.html"
   status = 200
 
+[[redirects]]
+  from = "/mercado/almagro"
+  to = "/mercado-almagro.html"
+  status = 200
+
 # El panel no tiene que aparecer en Google
 [[headers]]
   for = "/admin*"
