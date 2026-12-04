@@ -21,6 +21,25 @@ const demo = {
   get(k, def){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
 };
+/* Seguridad: todo lo que se muestra en la galería y el panel pasa por acá.
+   Los textos no pueden traer código HTML (se cambian < > " ` por símbolos parecidos)
+   y los links solo pueden ser http(s), rutas del sitio o imágenes en el navegador. */
+const Seguro = {
+  url(s) {
+    s = String(s).trim();
+    if (/^(https?:\/\/|\/(?!\/))[^\s"'<>`\\]*$/i.test(s)) return s;
+    if (/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)) return s;
+    if (/^blob:https?:\/\/[^\s"'<>`]+$/.test(s)) return s;
+    return "";
+  },
+  texto(s) { return String(s).replace(/</g, "‹").replace(/>/g, "›").replace(/"/g, "”").replace(/`/g, "´"); },
+  valor(v) {
+    if (typeof v === "string") return /^\s*(https?:|data:|blob:|javascript:|vbscript:|file:|\/)/i.test(v) ? this.url(v) : this.texto(v);
+    if (Array.isArray(v)) return v.map(x => this.valor(x));
+    if (v && typeof v === "object") { const o = {}; for (const k of Object.keys(v)) o[k] = this.valor(v[k]); return o; }
+    return v;
+  },
+};
 const fallo = error => { if (error) throw new Error(error.message || "Error de Supabase"); };
 
 /* ---------------- Propiedades ---------------- */
@@ -31,13 +50,13 @@ const Store = {
   async all({ soloPublicadas = false } = {}) {
     if (MODO_DEMO) {
       const list = demo.get(this.DEMO_KEY, null) || (typeof SEED !== "undefined" ? SEED : []).map(p => ({ publicada: true, ...p }));
-      return soloPublicadas ? list.filter(p => p.publicada !== false) : list;
+      return Seguro.valor(soloPublicadas ? list.filter(p => p.publicada !== false) : list);
     }
     let q = sb.from("propiedades").select("codigo, publicada, orden, data, updated_at")
       .order("orden", { ascending: true }).order("updated_at", { ascending: false });
     if (soloPublicadas) q = q.eq("publicada", true);
     const { data, error } = await q; fallo(error);
-    return data.map(r => ({ ...r.data, codigo: r.codigo, publicada: r.publicada }));
+    return data.map(r => Seguro.valor({ ...r.data, codigo: r.codigo, publicada: r.publicada }));
   },
   publicas() { return this.all({ soloPublicadas: true }); },
 
@@ -173,7 +192,7 @@ const Suscriptores = {
     if (MODO_DEMO) return demo.get(this.DEMO_KEY, []);
     const { data, error } = await sb.from("suscriptores").select("id, email, interes, zona, origen, created_at")
       .order("created_at", { ascending: false });
-    fallo(error); return data;
+    fallo(error); return Seguro.valor(data);
   },
   async borrar(id) {
     if (MODO_DEMO) { demo.set(this.DEMO_KEY, demo.get(this.DEMO_KEY, []).filter(x => x.id !== id)); return; }
@@ -219,9 +238,9 @@ const Config = {
     legalCorredores: "Fabio Reyes / CUCICBA: 7441\nAguilar Paula Micaela /37010 CMCPD - Tomo III F.715",
   },
   async get() {
-    if (MODO_DEMO) return { ...this.DEFAULTS, ...demo.get(this.DEMO_KEY, {}) };
+    if (MODO_DEMO) return Seguro.valor({ ...this.DEFAULTS, ...demo.get(this.DEMO_KEY, {}) });
     const { data, error } = await sb.from("config").select("data").eq("id", 1).maybeSingle(); fallo(error);
-    return { ...this.DEFAULTS, ...(data?.data || {}) };
+    return Seguro.valor({ ...this.DEFAULTS, ...(data?.data || {}) });
   },
   async save(cfg) {
     if (MODO_DEMO) { if (!demo.set(this.DEMO_KEY, cfg)) throw new Error("No hay espacio en el navegador"); return; }

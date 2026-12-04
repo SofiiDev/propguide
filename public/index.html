@@ -784,10 +784,10 @@
 <div class="toast" id="toast" role="status"></div>
 
 <!-- Supabase (versión fija) + tu conexión + datos de ejemplo para el modo demo -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="/config.js?v=20261125f"></script>
-<script src="/data.js?v=20261125f"></script>
-<script src="/store.js?v=20261125f"></script>
+<script src="/vendor/supabase-js-2.45.4/supabase.js"></script>
+<script src="/config.js?v=20261204s"></script>
+<script src="/data.js?v=20261204s"></script>
+<script src="/store.js?v=20261204s"></script>
 <script>
 /* =========================================================
    CONFIGURACIÓN
@@ -1502,11 +1502,13 @@ function mapaSrc(p, d){
 
 /* Tour 360° (Matterport, Ricoh, etc.) en pantalla completa */
 function tour360HTML(url){
+  url = Seguro.url(url || ""); if (!/^https:\/\//.test(url)) return "";
   const u = /matterport\.com/.test(url) && !/[?&]play=/.test(url) ? url + (url.includes("?") ? "&" : "?") + "play=1" : url;
   return `<iframe src="${u}" class="t360-frame" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen title="Tour 360°"></iframe>`;
 }
 /* YouTube / Vimeo / mp4 */
 function videoHTML(url){
+  url = Seguro.url(url || ""); if (!url) return "";
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
   const vm = url.match(/vimeo\.com\/(\d+)/);
   const frame = src => `<iframe src="${src}" style="width:100%;aspect-ratio:16/9;border:0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Tour en video"></iframe>`;

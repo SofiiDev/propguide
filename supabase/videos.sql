@@ -12,13 +12,16 @@ values ('videos', 'videos', true, 52428800, array['video/mp4','video/quicktime',
 on conflict (id) do update set public = true, file_size_limit = 52428800,
   allowed_mime_types = array['video/mp4','video/quicktime','video/webm'];
 
+drop policy if exists "videos: admin lista" on storage.objects;
 drop policy if exists "videos: publico ve"  on storage.objects;
 drop policy if exists "videos: admin sube"  on storage.objects;
 drop policy if exists "videos: admin edita" on storage.objects;
 drop policy if exists "videos: admin borra" on storage.objects;
 
-create policy "videos: publico ve" on storage.objects
-  for select using (bucket_id = 'videos');
+-- El bucket es público: las fotos/videos se ven por su link sin esta política.
+-- Listar el contenido del bucket queda solo para el administrador.
+create policy "videos: admin lista" on storage.objects
+  for select using (bucket_id = 'videos' and public.es_admin());
 create policy "videos: admin sube" on storage.objects
   for insert with check (bucket_id = 'videos' and public.es_admin());
 create policy "videos: admin edita" on storage.objects
