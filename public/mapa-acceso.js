@@ -22,7 +22,7 @@
     ".mv-side{padding:26px 26px 22px;display:flex;flex-direction:column;gap:12px}" +
     ".mv-side h3{font-size:21px;line-height:1.15;margin:0;color:#135d4e}" +
     ".mv-p{margin:0;font-size:15px;color:#5d6a65;line-height:1.5}" +
-    ".mv-price{display:flex;align-items:baseline;gap:8px;padding:10px 12px;border-radius:8px;background:#f6efdd;font-size:14px;color:#5a4a26}.mv-price b{font-size:18px;color:#1b2320}" +
+    ".mv-price{display:block;line-height:1.5;padding:10px 12px;border-radius:8px;background:#f6efdd;font-size:14px;color:#5a4a26}.mv-price b{font-size:14px;color:#1b2320}" +
     ".mv-f{display:grid;gap:10px}.mv-f label{display:grid;gap:4px;font-size:13px;color:#5d6a65}" +
     ".mv-f input,.mv-f select{font:inherit;font-size:16px;color:#1b2320;padding:9px 11px;min-height:44px;border:1px solid #d4d9d6;border-radius:8px;background:#fff;width:100%}" +
     ".mv-f input:focus,.mv-f select:focus{outline:2px solid #135d4e;outline-offset:1px;border-color:#135d4e}" +
@@ -56,7 +56,7 @@
       '<label class="mv-hp" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>' +
       '<label class="mv-ck"><input type="checkbox" name="ok">Acepto que Nexia use estos datos para contactarme por este pedido.</label>' +
       '<p class="mv-err" role="alert"></p>' +
-      '<button class="mv-go" type="submit">Quiero acceso</button></form>';
+      '<button class="mv-go" type="submit">Consultar acceso</button></form>';
     var f = box.querySelector("form"), err = f.querySelector(".mv-err"), go = f.querySelector(".mv-go");
     f.addEventListener("submit", function (e) {
       e.preventDefault(); err.textContent = "";
@@ -101,7 +101,7 @@
       "<li>Los avisos que piden menos que sus vecinos y los que llevan más tiempo publicados</li><li>Comparables para tasar e informe listo para tu cliente</li></ul></div>" +
       '<div class="mv-side"><h3>Pedí tu acceso</h3>' +
       '<p class="mv-p">El informe te da el resumen. El Mapa de valores es la herramienta interactiva para explorar cada aviso en venta del barrio y armar tus propias comparaciones.</p>' +
-      '<div class="mv-price"><b>Consultá</b> el precio: te contacto para darte acceso.</div>' +
+      '<div class="mv-price"><b>Acceso por consulta.</b> Dejame tus datos y te escribo para coordinarlo.</div>' +
       '<div class="mv-fb"></div><a class="mv-more" href="/mapa-de-valores">Conocé todo lo que hace →</a></div></div></div>');
     document.body.appendChild(ov);
     if (ls(K_PEDIDO)) listo(ov.querySelector(".mv-fb"), ""); else form(ov.querySelector(".mv-fb"), BARRIO, "Popup " + (BARRIO || "web"));
