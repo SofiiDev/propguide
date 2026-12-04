@@ -31,6 +31,12 @@
   to = "/mercado-almagro.html"
   status = 200
 
+# Landing del Mapa de valores (herramienta interactiva)
+[[redirects]]
+  from = "/mapa-de-valores"
+  to = "/mapa-de-valores.html"
+  status = 200
+
 # El panel no tiene que aparecer en Google
 [[headers]]
   for = "/admin*"
