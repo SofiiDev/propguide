@@ -27,6 +27,11 @@
   status = 200
 
 [[redirects]]
+  from = "/mercado/villa-crespo/alquileres"
+  to = "/mercado-villa-crespo-alquiler.html"
+  status = 200
+
+[[redirects]]
   from = "/mercado/almagro"
   to = "/mercado-almagro.html"
   status = 200
