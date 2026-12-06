@@ -181,6 +181,8 @@ a{color:var(--br)}
 @media(max-width:820px){.mvt .in{grid-template-columns:1fr}}
 .alqk{display:block;margin-top:14px;color:var(--br);font-weight:600}
 @media print{.alqk{display:none}}
+.med{margin-top:18px;background:var(--sf);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5}.med p{margin:0}.med p+p{margin-top:6px}.med b{color:var(--br)}
+@media print{.med{display:none}}
 </style>
 </head>
 <body>
@@ -193,6 +195,7 @@ a{color:var(--br)}
   <p class="lead" id="lead"></p><button class="pdfb dk" type="button" data-pdf>Descargar el informe completo</button><a class="alqk" href="/mercado/villa-crespo/alquileres">Ver valores de alquiler en Villa Crespo →</a></div>
   <div class="kp" id="kp"></div>
  </div>
+ <div class="med"><p><b>¿Qué es la mediana?</b> Es el valor del medio: si ordenás todos los avisos de más barato a más caro, la mitad pide menos que la mediana y la otra mitad pide más. La usamos en lugar del promedio porque unos pocos avisos muy caros o muy baratos no la mueven.</p><p><b>Rango habitual:</b> los valores entre los que está la mitad de los avisos, dejando afuera el cuarto más barato y el cuarto más caro.</p></div>
  <div class="mapw">
   <div class="fig" id="map"><svg id="msv" role="img" aria-label="Mapa de Villa Crespo con cada cuadra pintada según su USD/m² mediano de viviendas"></svg></div>
   <div class="side">
@@ -223,7 +226,7 @@ a{color:var(--br)}
 </div></section>
 
 <section class="band"><div class="in sec">
- <div><h2>Valor base por tipología y antigüedad</h2><p class="lead">USD/m² de superficie total pedido en viviendas. En cada celda: la mediana, el rango donde está la mitad central de los avisos y cuántos avisos hay.</p><p class="note">Sin dato cuando hay menos de 5 avisos. En 3 y 4 ambientes, los de 1 a 10 años superan al a estrenar: muchos a estrenar son unidades de pozo con precio de lanzamiento.</p></div>
+ <div><h2>Valor base por tipología y antigüedad</h2><p class="lead">USD/m² de superficie total pedido en viviendas. En cada celda: la mediana, el rango habitual y cuántos avisos hay.</p><p class="note">Sin dato cuando hay menos de 5 avisos. En 3 y 4 ambientes, los de 1 a 10 años superan al a estrenar: muchos a estrenar son unidades de pozo con precio de lanzamiento.</p></div>
  <div class="scroll"><table id="tA"></table></div>
 </div></section>
 
@@ -355,7 +358,7 @@ const col=v=>{if(v==null)return '#cfd6d2';const i=R.mapq.findIndex(b=>v<=b);retu
 const AB=[['0','A estrenar'],['1','1 a 10 años'],['2','11 a 40 años'],['3','Más de 40']];
 
 $('lead').textContent=`Dónde está lo caro y lo barato, valores de USD/m² por tipología, antigüedad y superficie, coeficientes de ajuste y valor por cuadra, sobre los avisos de venta del barrio, en un relevamiento propio en base a información publicada en portales.`;
-$('kp').innerHTML=[['USD '+f(V.ppm),'USD/m² mediano de viviendas','g'],['USD '+f(V.p25)+'–'+f(V.p75),'mitad central por m²'],['USD '+f(V.u),'precio mediano de una vivienda'],[f(R.cq.length),'cuadras con valor']].map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('kp').innerHTML=[['USD '+f(V.ppm),'USD/m² mediano de viviendas','g'],['USD '+f(V.p25)+'–'+f(V.p75),'rango habitual por m²'],['USD '+f(V.u),'precio mediano de una vivienda'],[f(R.cq.length),'cuadras con valor']].map(([b,s,c])=>`<div class="${c||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 // mapa
 $('ramp').innerHTML=RAMP.map(c=>`<i style="background:${c}"></i>`).join('');
@@ -425,7 +428,7 @@ $('cqs').addEventListener('input',renderCQ);renderCQ();
 
 // locales
 const L=T.L;
-$('coml').textContent=`El local se pide a una mediana de USD ${f(L.ppm)}/m², con mucha dispersión: la mitad central va de USD ${f(L.p25)} a ${f(L.p75)}. Para tasar, la superficie, la esquina y que venga alquilado pesan más que la antigüedad.`;
+$('coml').textContent=`El local se pide a una mediana de USD ${f(L.ppm)}/m², con mucha dispersión: el rango habitual va de USD ${f(L.p25)} a ${f(L.p75)}. Para tasar, la superficie, la esquina y que venga alquilado pesan más que la antigüedad.`;
 const lbl=['Hasta 50 m²','50 a 100','100 a 200','200 a 500','Más de 500'];
 $('tL').innerHTML='<tr><th>Tipo</th>'+lbl.map(l=>`<th>${l}</th>`).join('')+'<th>Todos</th></tr>'+['L','O','G'].map(t=>`<tr><td>${esc(T[t].l)}</td>${R.tL[t].map(c=>cell(c)).join('')}${cell(R.tL_all[t],1)}</tr>`).join('');
 
@@ -436,7 +439,7 @@ $('tT').innerHTML='<tr><th>Lote</th><th>USD/m² de terreno</th><th>Precio median
 
 $('met').innerHTML=[`Fuente: relevamiento propio de los avisos de venta de Villa Crespo publicados en portales en noviembre de 2026.`,
  `Precios de oferta en USD por m² total. Se dejaron afuera los emprendimientos con precio "desde" y los datos improbables.`,
- `Se muestra la mediana (el valor del medio). Si hay pocos avisos, el dato no se informa.`,
+ `Se muestra la mediana: el valor del medio, la mitad de los avisos pide menos y la otra mitad pide más. El rango habitual es entre qué valores está la mitad de los avisos, sin el cuarto más barato ni el cuarto más caro. Si hay pocos avisos, el dato no se informa.`,
  `Son precios publicados: tomalos como techo de negociación, no como valor de escritura.`].map(t=>`<li>${esc(t)}</li>`).join('');
 }
 </script>

@@ -128,6 +128,8 @@ a{color:var(--br)}
 }
 @media screen and (max-width:900px){.head,.sec,.two{grid-template-columns:minmax(0,1fr)}.mapw{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--line)}}
 @media screen and (max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+.med{margin-top:18px;background:var(--sf);border-radius:12px;padding:14px 18px;font-size:15px;line-height:1.5}.med p{margin:0}.med p+p{margin-top:6px}.med b{color:var(--br)}
+@media print{.med{display:none}}
 
 .mvt{background:#0b0b0b;color:#fff}
 .mvt .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -157,6 +159,7 @@ a{color:var(--br)}
   <p class="lead" id="lead"></p><button class="pdfb dk" type="button" data-pdf>Descargar el informe completo</button></div>
   <div class="kp" id="kp"></div>
  </div>
+ <div class="med"><p><b>¿Qué es la mediana?</b> Es el valor del medio: si ordenás todos los avisos de más barato a más caro, la mitad pide menos que la mediana y la otra mitad pide más. La usamos en lugar del promedio porque unos pocos avisos muy caros o muy baratos no la mueven.</p><p><b>Rango habitual:</b> los valores entre los que está la mitad de los avisos, dejando afuera el cuarto más barato y el cuarto más caro.</p></div>
  <div class="mapw">
   <div class="fig"><svg id="msv" role="img" aria-label="Mapa de Villa Crespo con zonas pintadas según el alquiler por m²"></svg></div>
   <div class="side">
@@ -169,7 +172,7 @@ a{color:var(--br)}
 
 <section class="band brk"><div class="in">
  <h2>Cuánto se pide por mes según el tipo</h2>
- <p class="lead" style="margin-bottom:18px">Viviendas publicadas en pesos. Mediana del alquiler mensual, el rango donde está la mitad central de los avisos, las expensas típicas y el costo mensual total para el inquilino.</p>
+ <p class="lead" style="margin-bottom:18px">Viviendas publicadas en pesos. Mediana del alquiler mensual, el rango habitual, las expensas típicas y el costo mensual total para el inquilino.</p>
  <div class="scroll"><table id="tA"></table></div>
  <p class="note" id="tAn" style="margin-top:10px"></p>
 </div></section>
@@ -316,14 +319,14 @@ $('ends').innerHTML=`<span>hasta ${ps(R.gq[0])}</span><span>más de ${ps(R.gq[4]
  sv.innerHTML=h;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.setAttribute('preserveAspectRatio','xMidYMid meet')}
 
 // tabla por tipo
-$('tA').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Mitad central</th><th>Expensas</th><th>Alquiler + expensas</th><th>Superficie típica</th><th>Por m²</th></tr>'+
+$('tA').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Rango habitual</th><th>Expensas</th><th>Alquiler + expensas</th><th>Superficie típica</th><th>Por m²</th></tr>'+
  VT.map(t=>{const x=T[t];return `<tr><td>${esc(x.l)}</td><td class="k">${ps(x.med)}</td><td>${ps(x.p25)} a ${f(x.p75)}</td><td>${pk(x.ex)}</td><td>${pk(x.tot)}</td><td>${f(x.m)} m²</td><td>${ps(x.ppm)}</td></tr>`}).join('');
 $('tAn').textContent='Alquiler + expensas: mediana de la suma en cada aviso que informa expensas, por eso no es la suma exacta de las dos columnas. En PH y casas las expensas suelen ser bajas o no existir.';
 
 // dolares
 const U=R.usdt,UT=['M','2','3','4','P','C'].filter(t=>U[t]);
 $('usl').textContent=`El ${R.usd_pct}% de las viviendas en alquiler se publica en dólares. Pasa poco en los departamentos chicos y mucho en los grandes y en las casas, donde suelen ser unidades amobladas o de categoría.`;
-$('tU').innerHTML='<tr><th>Tipo</th><th>En dólares</th><th>Alquiler mensual</th><th>Mitad central</th></tr>'+UT.map(t=>`<tr><td>${esc(U[t].l)}</td><td>${U[t].pct}% de los avisos</td><td class="k">${us(U[t].med)}</td><td>${us(U[t].p25)} a ${f(U[t].p75)}</td></tr>`).join('');
+$('tU').innerHTML='<tr><th>Tipo</th><th>En dólares</th><th>Alquiler mensual</th><th>Rango habitual</th></tr>'+UT.map(t=>`<tr><td>${esc(U[t].l)}</td><td>${U[t].pct}% de los avisos</td><td class="k">${us(U[t].med)}</td><td>${us(U[t].p25)} a ${f(U[t].p75)}</td></tr>`).join('');
 
 // antiguedad y superficie
 $('tN').innerHTML='<tr><th>Antigüedad</th><th>Por m² por mes</th></tr>'+R.ant.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="k">${ps(v)}</td></tr>`).join('');
@@ -340,12 +343,12 @@ $('tS').innerHTML='<tr><th>Superficie total</th><th>Por m²</th><th>Alquiler tí
 // comerciales
 {const L=R.com,lo=L.find(x=>x.l==='Local'),co=L.find(x=>x.l==='Cochera');
  $('coml').textContent=`Un local se pide a una mediana de ${ps(lo.med)} por mes, unos ${ps(lo.ppm)} por m², con mucha dispersión según el tamaño y la cuadra. Una cochera fija ronda los ${ps(co.med)} por mes. En oficinas, depósitos y galpones es común publicar en dólares.`;
- $('tC').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Mitad central</th><th>Superficie típica</th><th>Por m²</th><th>En dólares</th></tr>'+L.map(x=>`<tr><td>${esc(x.l)}</td><td class="k">${ps(x.med)}</td><td>${ps(x.p25)} a ${f(x.p75)}</td><td>${f(x.m)} m²</td><td>${x.l==='Cochera'?'–':ps(x.ppm)}</td><td>${x.pu}%${x.usd?`<small>mediana ${us(x.usd)}</small>`:''}</td></tr>`).join('')}
+ $('tC').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Rango habitual</th><th>Superficie típica</th><th>Por m²</th><th>En dólares</th></tr>'+L.map(x=>`<tr><td>${esc(x.l)}</td><td class="k">${ps(x.med)}</td><td>${ps(x.p25)} a ${f(x.p75)}</td><td>${f(x.m)} m²</td><td>${x.l==='Cochera'?'–':ps(x.ppm)}</td><td>${x.pu}%${x.usd?`<small>mediana ${us(x.usd)}</small>`:''}</td></tr>`).join('')}
 
 $('met').innerHTML=[`Fuente: relevamiento propio de los avisos de alquiler de Villa Crespo publicados en portales en diciembre de 2026.`,
  `Precios de publicación por mes, sin expensas salvo donde se indica. Se dejaron afuera los alquileres temporarios, los avisos repetidos y los datos improbables.`,
  `Valores en pesos y en dólares por separado, sin convertir. Por m² se calcula sobre la superficie total.`,
- `Se muestra la mediana (el valor del medio). Si hay pocos avisos, el dato no se informa.`,
+ `Se muestra la mediana: el valor del medio, la mitad de los avisos pide menos y la otra mitad pide más. El rango habitual es entre qué valores está la mitad de los avisos, sin el cuarto más barato ni el cuarto más caro. Si hay pocos avisos, el dato no se informa.`,
  `Son precios pedidos: el contrato final puede cerrar por debajo. Mapa base © colaboradores de OpenStreetMap.`].map(t=>`<li>${esc(t)}</li>`).join('');
 }
 </script>
