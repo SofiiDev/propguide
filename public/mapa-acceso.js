@@ -7,7 +7,7 @@
   var BARRIO = (me && me.dataset.barrio) || "";
   var VIDEO = "/media/mapa-de-valores.mp4", POSTER = "/media/mapa-de-valores.jpg";
   var K_VISTO = "mapa_popup_visto", K_PEDIDO = "mapa_pedido";
-  var BARRIOS = ["Villa Crespo", "Almagro"];
+  var BARRIOS = ["Villa Crespo", "Almagro", "Caballito"];
 
   var css = "" +
     ".mv-ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}" +
