@@ -78,6 +78,7 @@ h3{font-size:18px;margin:0 0 8px;font-weight:600}
 .note{color:var(--mut);font-size:14px;line-height:1.45}
 section{border-top:1px solid var(--line)}
 .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;align-items:start}
+.sec.one{grid-template-columns:minmax(0,1fr)}.sec.one .lead{max-width:80ch}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
@@ -326,7 +327,7 @@ $('tAn').textContent='Alquiler + expensas: mediana de la suma en cada aviso que 
 // dolares
 const U=R.usdt,UT=['M','2','3','4','P','C'].filter(t=>U[t]);
 $('usl').textContent=`El ${R.usd_pct}% de las viviendas en alquiler se publica en dólares. Pasa poco en los departamentos chicos y mucho en los grandes y en las casas, donde suelen ser unidades amobladas o de categoría.`;
-$('tU').innerHTML='<tr><th>Tipo</th><th>En dólares</th><th>Alquiler mensual</th><th>Rango habitual</th></tr>'+UT.map(t=>`<tr><td>${esc(U[t].l)}</td><td>${U[t].pct}% de los avisos</td><td class="k">${us(U[t].med)}</td><td>${us(U[t].p25)} a ${f(U[t].p75)}</td></tr>`).join('');
+$('tU').innerHTML='<tr><th>Tipo</th><th>Publicados en dólares</th><th>Alquiler mensual</th><th>Rango habitual</th></tr>'+UT.map(t=>`<tr><td>${esc(U[t].l)}</td><td>${U[t].pct}% de los avisos</td><td class="k">${us(U[t].med)}</td><td>${us(U[t].p25)} a ${f(U[t].p75)}</td></tr>`).join('');
 
 // antiguedad y superficie
 $('tN').innerHTML='<tr><th>Antigüedad</th><th>Por m² por mes</th></tr>'+R.ant.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="k">${ps(v)}</td></tr>`).join('');
@@ -342,8 +343,8 @@ $('tS').innerHTML='<tr><th>Superficie total</th><th>Por m²</th><th>Alquiler tí
 
 // comerciales
 {const L=R.com,lo=L.find(x=>x.l==='Local'),co=L.find(x=>x.l==='Cochera');
- $('coml').textContent=`Un local se pide a una mediana de ${ps(lo.med)} por mes, unos ${ps(lo.ppm)} por m², con mucha dispersión según el tamaño y la cuadra. Una cochera fija ronda los ${ps(co.med)} por mes. En oficinas, depósitos y galpones es común publicar en dólares.`;
- $('tC').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Rango habitual</th><th>Superficie típica</th><th>Por m²</th><th>En dólares</th></tr>'+L.map(x=>`<tr><td>${esc(x.l)}</td><td class="k">${ps(x.med)}</td><td>${ps(x.p25)} a ${f(x.p75)}</td><td>${f(x.m)} m²</td><td>${x.l==='Cochera'?'–':ps(x.ppm)}</td><td>${x.pu}%${x.usd?`<small>mediana ${us(x.usd)}</small>`:''}</td></tr>`).join('')}
+ $('coml').textContent=`Un local se pide a una mediana de ${ps(lo.med)} por mes, unos ${ps(lo.ppm)} por m², con mucha dispersión según el tamaño y la cuadra. Una cochera fija ronda los ${ps(co.med)} por mes. En oficinas, depósitos y galpones es común publicar en dólares. Las columnas de alquiler, rango y por m² son de los avisos en pesos; la última muestra qué parte de los avisos se publica en dólares y cuánto piden por mes.`;
+ $('tC').innerHTML='<tr><th>Tipo</th><th>Alquiler mensual</th><th>Rango habitual</th><th>Superficie típica</th><th>Por m²</th><th>Publicados en dólares</th></tr>'+L.map(x=>`<tr><td>${esc(x.l)}</td><td class="k">${ps(x.med)}</td><td>${ps(x.p25)} a ${f(x.p75)}</td><td>${f(x.m)} m²</td><td>${x.l==='Cochera'?'–':ps(x.ppm)}</td><td>${x.pu}% de los avisos${x.usd?`<small>alquiler mediano ${us(x.usd)} por mes</small>`:''}</td></tr>`).join('')}
 
 $('met').innerHTML=[`Fuente: relevamiento propio de los avisos de alquiler de Villa Crespo publicados en portales en diciembre de 2026.`,
  `Precios de publicación por mes, sin expensas salvo donde se indica. Se dejaron afuera los alquileres temporarios, los avisos repetidos y los datos improbables.`,
