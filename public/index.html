@@ -9,7 +9,7 @@
 <meta property="og:description" content="Mirá fotos, tours en video y agendá tu visita por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Rubik:wght@300;400;500;600&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f7f4ef; --surface:#ffffff; --ink:#1d1b18; --muted:#6b655c; --line:#e7e1d7;
@@ -537,6 +537,140 @@
   @media (min-width:1200px){ .list{grid-template-columns:repeat(4,minmax(0,1fr))} }
 
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* =====================================================================
+     ESTILO NEXIA "A" (dic 2026): Bodoni Moda en mayúsculas + Rubik,
+     verde profundo para la acción, bronce como detalle, líneas finas.
+     Va al final para pisar lo anterior sin tocar la lógica.
+     ===================================================================== */
+  :root{
+    --bg:#FAF9F6; --surface:#fff; --ink:#111; --muted:#5E5A54; --line:#E4E0D8;
+    --brand:#1F3B33; --brand-ink:#fff; --accent:#6B5434; --gold:#6B5434; --sand:#CDBB97;
+    --wa:#1F3B33; --wa-dark:#152A24; --new:#1F3B33;
+    --radius:2px; --shadow:none;
+    --serif:'Bodoni Moda',Didot,Georgia,serif;
+  }
+  body{font-family:Rubik,system-ui,sans-serif;font-weight:300;background:var(--bg)}
+  b,strong{font-weight:500}
+  .serif-up,.hero .hero-dt,.card .title,.d-head h2,.section h3,.sheet h3,.cmp-top h2,.helper h3{
+    font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.01em;
+    font-optical-sizing:none;font-variation-settings:'opsz' 11}
+  .hero .hero-dt em{font-style:italic;color:var(--accent)}
+  /* Botones: rectos, mayúscula espaciada */
+  .btn,.wa-mini,.tn-cta,.fbtn,.favbtn,.sort select,.chip,.opt,.opts-wrap button,.seg-opts button,.finput,.unit a,.cmp-links a,.cmp-links button,.cmp-bar button,.img-fmt button,.img-tema button,.news-chk{border-radius:2px}
+  .btn,.wa-mini,.tn-cta{font-family:Rubik,sans-serif;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .btn-sec,.wa-mini.ghost{border:1px solid var(--ink);background:var(--surface);color:var(--ink)}
+  .btn-wa:hover,.wa-mini:hover,.tn-cta:hover{background:var(--wa-dark);filter:none}
+  .fbtn,.favbtn,.sort select{border:1px solid #D6D1C7;font-weight:400}
+  :focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+  /* Barra superior: también en el celular (logo + contacto) */
+  .topnav{display:block;background:#fff;border-bottom:1px solid var(--line)}
+  .tn-in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px}
+  .tn-logo img{height:38px;width:auto}
+  .tn-links,.tn-agent .tn-av,.tn-agent > span{display:none}
+  .tn-cta{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--brand);color:#fff;text-decoration:none}
+  .tn-cta svg{width:18px;height:18px}
+  /* Introducción */
+  .hero{text-align:left;padding:32px 16px 8px}
+  .hero-hd:has(img[src$="header-nexia.jpg"]){display:none}
+  .hero.con-hd:has(.hero-hd img[src$="header-nexia.jpg"]){padding-top:32px}
+  .hero > .avatar,.hero h1,.hero .hero-sub{display:none}
+  .hero .hero-eyebrow{display:block;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .hero .hero-dt{display:block;font-size:36px;line-height:1.06;color:var(--ink)}
+  .hero .hero-ds{display:block;color:var(--muted);font-size:15px;line-height:1.5;margin-top:12px}
+  .hero-agent{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+  .hero-agent .ha-av{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;font-size:18px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:500}
+  .hero-agent div{flex:1;min-width:0}
+  .hero-agent b{display:block;font-size:15px}
+  .hero-agent small{display:block;font-size:13px;color:var(--muted)}
+  .hero-agent .btn{flex:none;min-height:44px;padding:0 14px;background:none;color:var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:0 2px}
+  .hero-agent .btn svg{display:none}
+  .op-sw{display:flex;margin-top:20px;padding:0;border:0;border-radius:0;background:none;gap:28px;border-bottom:1px solid var(--line);width:100%}
+  .op-sw a{min-height:44px;padding:0;border-radius:0;font-weight:400;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .op-sw a[aria-current]{background:none;color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+  /* Filtros */
+  .filters{background:color-mix(in srgb,var(--bg) 94%,transparent)}
+  .chips.tipo{gap:4px 22px;padding:10px 16px 0}
+  .chips.tipo .chip{flex:none;padding:0;min-height:40px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-weight:400;font-size:15px}
+  .chips.tipo .chip[aria-pressed="true"]{background:none;color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+  .fcount{background:var(--brand)}
+  .af{border-radius:2px;background:#E3EAE6;color:var(--brand)}
+  .opts-wrap button[aria-pressed="true"],.seg-opts button[aria-pressed="true"],.opt[aria-pressed="true"],.img-fmt button[aria-pressed="true"],.img-tema button[aria-pressed="true"]{background:#E3EAE6;border-color:var(--brand);color:var(--brand)}
+  /* Tarjetas: sin sombra, foto arriba, texto ordenado como ficha de galería */
+  .list{gap:28px}
+  .card{border-radius:2px;box-shadow:none;background:var(--surface);border:1px solid var(--line)}
+  .card .body{padding:16px 16px 14px}
+  .card .kind{order:1;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .card .kind span{color:var(--accent);font-weight:500}
+  .card .title{order:2;font-size:21px;line-height:1.2;height:2.4em;margin-top:0;color:var(--ink);text-transform:none;letter-spacing:0}
+  .card .addr{order:3;margin-top:6px;font-weight:400;font-size:14px;color:var(--ink)}
+  .card .addr small{font-size:13px}
+  .card .feats{order:4;margin-top:10px;font-size:14px;color:var(--muted)}
+  .card .feats svg{stroke:var(--muted)}
+  .card .price{order:5;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:500 23px/1.1 Rubik,sans-serif;letter-spacing:0}
+  .card .exp{order:6}
+  .card .snippet{display:none}
+  @media (max-width:959px){ .card .title{height:auto;max-height:2.4em} .card .feats{height:auto} body.is-detail #topnav{display:none} }
+  .card .card-foot{order:8;border-top:0;padding-top:4px}
+  .price{font-family:Rubik,sans-serif;font-weight:500;letter-spacing:0}
+  /* Etiquetas sobre la foto: rectángulos planos */
+  .ribbon{top:14px;left:14px;width:auto;transform:none;padding:7px 10px;background:var(--brand);color:#fff;border:0;box-shadow:none;font:500 11px/1 Rubik,sans-serif;letter-spacing:.16em}
+  .badges.has-ribbon{left:14px;top:46px}
+  .badge{white-space:nowrap}
+  .badge{border-radius:0;padding:6px 9px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+  .badge.yellow,.badge.new{background:var(--brand);color:#fff;box-shadow:none}
+  .badge.credit{background:#fff;color:var(--ink)}
+  .badge.tag{background:var(--accent)}
+  .tour,.counter,.photos-n{border-radius:0}
+  .fav{box-shadow:none}
+  .fav svg,.iconbtn.heart svg{stroke:#111}
+  /* Ficha */
+  .d-head .price{font-size:30px}
+  .d-head h2{font-size:22px;line-height:1.2}
+  .section h3{font-size:19px}
+  .d-tags span,.amen span{border-radius:0}
+  .d-tags span{background:#E3EAE6}
+  .ficha,.sim,.cond div,.legal,.agent,.map,.unit,.cmp-head{border-radius:2px}
+  .ficha svg{stroke:var(--muted)}
+  .helper{border-radius:2px}
+  .helper .btn{color:var(--brand)}
+  .sheet{border-radius:12px 12px 0 0}
+  @media (min-width:960px){
+    body{background:var(--bg)}
+    .topnav{position:sticky;top:0;background:rgba(255,255,255,.96)}
+    .tn-in{max-width:1200px;margin:0 auto;height:84px;padding:0 24px;gap:40px}
+    .tn-logo img{height:46px}
+    .tn-links{display:flex;gap:36px;flex:1;justify-content:center}
+    .tn-links a{color:var(--muted);font-weight:400}
+    .tn-links a[aria-current]{color:var(--ink);font-weight:500}
+    .tn-links a[aria-current]::after{background:var(--ink)}
+    .tn-cta{margin-left:0;min-height:48px;padding:0 22px}
+    .hero{grid-template-columns:minmax(0,1fr) 380px;padding:56px 24px 36px;column-gap:56px}
+    .hero.con-hd:has(.hero-hd img[src$="header-nexia.jpg"]){padding-top:56px}
+    .hero .hero-dt{font-size:54px;line-height:1.04}
+    .hero .hero-ds{font-size:17px;max-width:560px;margin-top:16px}
+    .hero-agent{display:grid;margin-top:0;border:1px solid var(--line);border-radius:2px;box-shadow:none;padding:20px;background:#fff}
+    .hero-agent .btn{background:var(--brand);color:#fff;border:0;border-radius:2px;padding:0 18px;min-height:48px}
+    .hero-agent .btn svg{display:block}
+    .filters{margin:0 24px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff;padding:4px 0}
+    .chips.tipo{padding:8px 0}
+    .chips.tipo .chip{padding:0;color:var(--muted);background:none}
+    .chips.tipo .chip:hover{background:none;color:var(--ink)}
+    .chips.tipo .chip[aria-pressed="true"]{background:none;color:var(--ink)}
+    .card{border:0;background:none;border-radius:0}
+    .card:hover{transform:none;box-shadow:none}
+    .card:hover .slides img{filter:brightness(.96)}
+    .card .body{padding:16px 0 8px}
+    .card .kind{font-size:12px;letter-spacing:.14em;text-transform:uppercase;height:auto;-webkit-line-clamp:1;color:var(--accent)}
+    .card .title{font-size:21px;margin-top:0}
+    .card .price{font-size:21px}
+    .card .feats{border-top:0;padding-top:0;margin-top:8px;height:46px}
+    .list{gap:44px 28px}
+    #detail > .d-side{border-radius:2px;box-shadow:none}
+    .mosaic{border-radius:2px}
+    .gallery{border-radius:2px}
+    .mos-all{border-radius:0}
+  }
 </style>
 </head>
 <body>
@@ -828,7 +962,7 @@ function renderHero(){
   const hd = Config.headerDe(CFG);
   $('#hero').classList.toggle("con-hd", !!hd);
   $('#hero').innerHTML = `${hd ? `<div class="hero-hd"><picture>${hd === Config.HEADER_NEXIA ? `<source media="(min-width:960px)" srcset="/header-nexia-ancho.jpg">` : ""}<img src="${hd}" alt=""></picture></div>` : ""}${avatar()}<p class="hero-eyebrow">Nexia Team Inmobiliario</p>
-    <p class="hero-dt" role="heading" aria-level="2">${ALQ ? "Propiedades en alquiler" : "Propiedades en venta"}</p>
+    <p class="hero-dt" role="heading" aria-level="2">Propiedades <em>${ALQ ? "en alquiler" : "en venta"}</em></p>
     <p class="hero-ds">${ALQ ? "Departamentos, casas y oficinas en alquiler, con fotos, video y tour 360°." : "Departamentos, casas, PH y desarrollos seleccionados, con fotos, video y tour 360°."}</p><h1>${tituloOp()}</h1>${subtituloOp() ? `<p class="hero-sub">${subtituloOp()}</p>` : ""}
     <aside class="hero-agent">${avatar("ha-av")}<div><b>${CFG.nombre}</b><small>${CFG.rol || ""}</small></div>
       <a class="btn btn-wa" href="https://wa.me/${WA()}?text=${encodeURIComponent(msgHablemos("inicio"))}" target="_blank" rel="noopener">${ICON.wa}Escribime</a></aside>
