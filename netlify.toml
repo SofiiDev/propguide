@@ -32,6 +32,11 @@
   status = 200
 
 [[redirects]]
+  from = "/mercado/almagro/alquileres"
+  to = "/mercado-almagro-alquiler.html"
+  status = 200
+
+[[redirects]]
   from = "/mercado/almagro"
   to = "/mercado-almagro.html"
   status = 200
