@@ -672,6 +672,14 @@
     .mos-all{border-radius:0}
   }
 </style>
+<style id="contraste">
+/* contraste (WCAG AA): bordes de campos y botones a 3:1, foco visible */
+:root{--ctl:#8A847A}
+.chip,.sort select,.fbtn,.favbtn,.opts-wrap button,.opt,.seg-opts button,.finput,.news-chk,.img-fmt button,.img-tema button,.wa-mini.ghost,.cmp-top .iconbtn{border-color:var(--ctl)}
+.news-link{border-color:var(--ctl)}
+.finput::placeholder{color:#6F6A63;opacity:1}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #1F3B33;outline-offset:2px}
+</style>
 </head>
 <body>
 

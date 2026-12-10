@@ -74,6 +74,13 @@ th{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .band.foot b{color:var(--ink)}
 .faq summary{font-weight:500}
 .gb h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;color:var(--ink);font-optical-sizing:none;font-variation-settings:'opsz' 11}
+/* contraste (WCAG AA): bordes de campos y botones a 3:1, textos secundarios a 4.5:1, foco visible */
+:root{--ctl:#8A847A}
+select,input[type=number],input[type=search],input[type=email],input[type=text],textarea,.chk label,.gi label,.gb input[type=email]{border-color:var(--ctl)}
+.c.na{color:var(--mut)}
+::placeholder{color:#6F6A63;opacity:1}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+.contacto a:focus-visible,.contacto button:focus-visible,.mvt a:focus-visible,.mvt button:focus-visible{outline-color:#fff}
 """
 
 def aplicar(path):
