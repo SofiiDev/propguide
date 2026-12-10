@@ -329,7 +329,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
   <div class="ctl">
    <label class="f">Tipo<select id="kt"><option value="C">Casa</option><option value="L">Lote</option></select></label>
    <label class="f">Área<select id="ka"></select></label>
-   <label class="f" id="kmL"><span>Superficie cubierta (m²)</span><input id="km" type="number" min="30" max="3000" step="1" value="162" inputmode="numeric"></label>
+   <label class="f" id="kmL"><span>Superficie cubierta (m²)</span><input id="km" type="number" min="30" max="3000" step="1" value="180" inputmode="numeric"></label>
    <label class="f" id="kgL">Antigüedad<select id="kg"><option value="0">A estrenar</option><option value="1">1 a 3 años</option><option value="2" selected>4 a 7 años</option><option value="3">8 años o más</option></select></label>
    <div class="chk"><label><input type="checkbox" id="kl">A la laguna</label><label id="kpL"><input type="checkbox" id="kpi" checked>Pileta</label></div>
   </div>
@@ -464,7 +464,7 @@ function calc(){const t=$('kt').value,C=t==='C',a=+$('ka').value,m=+$('km').valu
  if(C){const x=med(B.filter(r=>ageB(r.an)===g).map(r=>r.v))/base;k*=x;adj.push(`antigüedad ${pct(x-1)}`);const y=med(B.filter(r=>r.pi===pi).map(r=>r.v))/base;k*=y;adj.push(`${pi?'con':'sin'} pileta ${pct(y-1)}`)}
  const v=R.map(r=>r.v),mm=med(v)*k;
  $('kr').innerHTML=`<div class="note">Valor de referencia por m²</div><div class="big">USD ${f(mm)}/m²</div><div class="m2">${m?usd(rnd(mm*m)):'–'} <span class="note">para ${f(m)} m² ${C?'cubiertos':'de lote'}</span></div><ul><li>Rango: USD ${f(rnd(q(v,.25)*k*m))} a ${f(rnd(q(v,.75)*k*m))}</li><li>Base: ${esc(src)}: USD ${f(med(v))}/m².</li><li>${adj.length?'Ajustes de todo el barrio: '+adj.join(', ')+'.':'Sin ajustes aplicados.'}</li><li>Precio de oferta: el cierre suele quedar por debajo.</li></ul>`;
- try{localStorage.setItem('ss-calc',JSON.stringify({t,a,m,lg,pi,g}))}catch(e){}}
+ try{localStorage.setItem('ss-calc2',JSON.stringify({t,a,m,lg,pi,g}))}catch(e){}}
 function fillKA(){const v=$('ka').value;$('ka').innerHTML='<option value="0">Todo el barrio</option>'+areasOf($('kt').value).map(a=>`<option value="${a}">Área ${a}</option>`).join('');if([...$('ka').options].some(o=>o.value===v))$('ka').value=v}
 
 function render(){nav();kpis();drawMap();ext();lag();tables();list();save()}
@@ -473,12 +473,12 @@ $('az').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
 $('az').addEventListener('change',e=>{if(e.target.id==='azs'){st.a=+e.target.value;render()}});
 $('msv').addEventListener('click',e=>{const p=e.target.closest('.z');if(p){st.a=st.a===+p.dataset.a?0:+p.dataset.a;render()}});
 $('cqs').addEventListener('input',()=>list());$('cqo').addEventListener('change',()=>list());$('cqm').addEventListener('click',()=>{LIM+=30;list(1)});
-document.querySelector('.ctl').addEventListener('input',e=>{if(e.target.id==='kt'){fillKA();$('km').value=e.target.value==='C'?162:850}calc()});
+document.querySelector('.ctl').addEventListener('input',e=>{if(e.target.id==='kt'){fillKA();$('km').value=e.target.value==='C'?180:850}calc()});
 
 Promise.all([fetch('/mercado-san-sebastian-datos.json').then(r=>r.json()),fetch('/mercado-san-sebastian-plano.json').then(r=>r.json()).catch(()=>null)]).then(([d,p])=>{
  PL=p;ALL=d.map(x=>({id:x[0],t:x[1],a:x[2],p:x[3],e:x[4],mt:x[5],mc:x[6],d:x[7],b:x[8],an:x[9],lg:x[10],pi:x[11],ob:x[12],inc:x[13],ti:x[14]})).map(r=>({...r,v:r.t==='C'?r.p/r.mc:r.p/r.mt})).filter(r=>!r.inc||isFinite(r.v));
  $('load').remove();render();
- let c={t:'C',a:8,m:162,lg:0,pi:1,g:2};try{c={...c,...JSON.parse(localStorage.getItem('ss-calc')||'{}')}}catch(e){}
+ let c={t:'C',a:0,m:180,lg:0,pi:1,g:2};try{c={...c,...JSON.parse(localStorage.getItem('ss-calc2')||'{}')}}catch(e){}
  $('kt').value=c.t==='L'?'L':'C';fillKA();$('ka').value=String(c.a);$('km').value=c.m;$('kl').checked=!!c.lg;$('kpi').checked=!!c.pi;$('kg').value=String(c.g);calc();
 }).catch(()=>{$('load').textContent='No se pudieron cargar los avisos. Recargá la página.'});
 }
