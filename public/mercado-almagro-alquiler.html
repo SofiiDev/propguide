@@ -379,7 +379,7 @@ const R={"viv":{"med":710000,"p25":630000,"p75":950000,"m":42,"ppm":17500,"ex":1
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>n==null||isNaN(n)?'–':Math.round(n).toLocaleString('es-AR');
-const ps=n=>n==null?'–':'$ '+f(n),pk=n=>n==null?'–':'$ '+f(Math.round(n/1000)*1000),us=n=>n==null?'–':'USD '+f(n);
+const ps=n=>n==null?'–':'ARS '+f(n),pk=n=>n==null?'–':'ARS '+f(Math.round(n/1000)*1000),us=n=>n==null?'–':'USD '+f(n);
 const short=s=>s.replace('Juan Ramírez de Velasco','Ramírez de Velasco').replace('Av. Juan Bautista Justo','Av. Juan B. Justo');
 const T=R.tipos,V=R.viv,VT=['M','2','3','4','P','C'].filter(t=>T[t]);
 const RAMP=['#fbf1d6','#f5c98a','#e98a55','#c9442f','#8c1d2f','#3a0b12'];

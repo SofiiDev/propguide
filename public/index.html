@@ -985,7 +985,7 @@ const subtituloOp = () => ALQ ? (CFG.subtituloAlquiler || CFG.subtitulo) : CFG.s
    ========================================================= */
 const $ = s => document.querySelector(s);
 const fmt = n => new Intl.NumberFormat("es-AR").format(n);
-const precio = p => `${p.moneda === "ARS" ? "$" : p.moneda} ${fmt(p.precio)}`;
+const precio = p => `${p.moneda} ${fmt(p.precio)}`;
 const ICON = {
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
   share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
@@ -1158,7 +1158,7 @@ function renderChips(){
   const chips = [];
   if (soloFavs) chips.push(["favs", "♥ Guardadas"]);
   if (F.zona || F.barrio) chips.push(["ubic", F.barrio ? `${F.barrio} (${F.zona})` : F.zona]);
-  const MON = ALQ ? "$" : "USD";
+  const MON = ALQ ? "ARS" : "USD";
   if (F.pmin || F.pmax) chips.push(["precio", F.pmin && F.pmax ? `${MON} ${fmt(F.pmin)} – ${fmt(F.pmax)}` : F.pmin ? `Desde ${MON} ${fmt(F.pmin)}` : `Hasta ${MON} ${fmt(F.pmax)}`]);
   if (F.amb.size) chips.push(["amb", [...F.amb].sort().map(v=>v===1?"Mono":v===4?"4+":v).join(", ") + " amb."]);
   if (F.dorm) chips.push(["dorm", `${F.dorm}+ dorm.`]);
@@ -1296,7 +1296,7 @@ function openCompare(){
   const filas = [
     ["Precio",            p=>precioTxt(p),                                  p=>p.precio, "min"],
     ["Precio por m²",     p=>p.m2 ? `USD ${fmt(Math.round(p.precio/p.m2))}` : "–", p=>p.m2 ? p.precio/p.m2 : null, "min"],
-    ["Expensas",          p=>isPozo(p) ? "A definir" : p.expensas ? `$ ${fmt(p.expensas)}` : "Sin expensas", p=>isPozo(p)?null:(p.expensas||0), "min"],
+    ["Expensas",          p=>isPozo(p) ? "A definir" : p.expensas ? `ARS ${fmt(p.expensas)}` : "Sin expensas", p=>isPozo(p)?null:(p.expensas||0), "min"],
     ["Superficie total",  p=>isPozo(p) ? m2Rango(p) : `${p.m2} m²`,          p=>isPozo(p)?null:p.m2, "max"],
     ["Superficie cubierta", p=>isPozo(p) ? "–" : `${p.m2cub||p.m2} m²`,      p=>isPozo(p)?null:(p.m2cub||p.m2), "max"],
     ["Ambientes",         p=>isPozo(p) && p.ambMax > p.ambientes ? `${p.ambientes} a ${p.ambMax}` : p.ambientes === 1 ? "Mono" : p.ambientes,                                   p=>p.ambMax||p.ambientes, "max"],
@@ -1367,7 +1367,7 @@ function card(p){
       <div class="price">${precioTxt(p)}</div>
       ${isPozo(p) && p.pozo
         ? `<div class="exp">Entrega ${p.pozo.entrega} · ${p.pozo.avance}% de avance de obra</div>`
-        : p.expensas?`<div class="exp">+ $ ${fmt(p.expensas)} expensas</div>`:`<div class="exp" aria-hidden="true">&nbsp;</div>`}
+        : p.expensas?`<div class="exp">+ ARS ${fmt(p.expensas)} expensas</div>`:`<div class="exp" aria-hidden="true">&nbsp;</div>`}
       <div class="feats">${feats(p)}</div>
       <div class="addr">${p.direccion || p.barrio}<small>${p.barrio}, ${p.ciudad} · Cód. ${p.codigo}</small></div>
       <div class="title">${p.titulo}</div>
@@ -1490,7 +1490,7 @@ function renderDetail(p){
       <div class="price-sub">
         ${pozo
           ? `<span>Entrega ${pozo.entrega}</span>${precioM2(p)?`<span>Desde ${precioM2(p)}</span>`:""}`
-          : `${p.expensas?`<span>Expensas $ ${fmt(p.expensas)}</span>`:`<span>Sin expensas</span>`}${precioM2(p)?`<span>${precioM2(p)}</span>`:""}`}
+          : `${p.expensas?`<span>Expensas ARS ${fmt(p.expensas)}</span>`:`<span>Sin expensas</span>`}${precioM2(p)?`<span>${precioM2(p)}</span>`:""}`}
       </div>
       <div class="d-tags">
         ${pozo?`<span>En pozo</span>`:""}
@@ -1922,7 +1922,7 @@ async function fichaImg(p, forma, tema = "verde"){
   let y = FH + (post ? 20 : 40);
   x.fillStyle = claro; x.font = `600 38px ${F}`; x.fillText(lineas(x, textoKind(p).toUpperCase(), W - 2 * M, 1)[0], M, y);
   y += post ? 100 : 120; x.fillStyle = T.precio; x.font = `700 ${post ? 96 : 112}px ${F}`; x.fillText(precioTxt(p), M, y);
-  if (p.expensas && !post) { x.fillStyle = claro; x.font = `400 36px ${F}`; y += 56; x.fillText(`Expensas $ ${fmt(p.expensas)}`, M, y); }
+  if (p.expensas && !post) { x.fillStyle = claro; x.font = `400 36px ${F}`; y += 56; x.fillText(`Expensas ARS ${fmt(p.expensas)}`, M, y); }
   y += post ? 64 : 84; x.fillStyle = T.txt; x.font = `500 ${post ? 44 : 50}px ${F}`;
   lineas(x, p.titulo, W - 2 * M, 2).forEach(l => { x.fillText(l, M, y); y += post ? 54 : 62; });
   x.fillStyle = claro; x.font = `400 38px ${F}`; x.fillText([p.barrio, p.ciudad].filter(Boolean).join(", "), M, y);

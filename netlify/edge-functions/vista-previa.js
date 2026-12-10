@@ -11,7 +11,7 @@ const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").
 const fmt = n => new Intl.NumberFormat("es-AR").format(n || 0);
 
 export function textoPrecio(p) {
-  const mon = p.moneda === "ARS" ? "$" : (p.moneda || "USD");
+  const mon = p.moneda || "USD";
   return `${p.tipo === "Desarrollo en pozo" ? "Desde " : ""}${mon} ${fmt(p.precio)}${p.operacion === "alquiler" ? " /mes" : ""}`;
 }
 export function textoTipo(p) {
