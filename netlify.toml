@@ -46,6 +46,12 @@
   to = "/mercado-caballito.html"
   status = 200
 
+# Barrios privados
+[[redirects]]
+  from = "/mercado/barrios-privados/san-sebastian"
+  to = "/mercado-san-sebastian.html"
+  status = 200
+
 # Landing del Mapa de valores (herramienta interactiva)
 [[redirects]]
   from = "/mapa-de-valores"
