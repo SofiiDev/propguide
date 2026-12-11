@@ -46,6 +46,11 @@
   to = "/mercado-caballito.html"
   status = 200
 
+[[redirects]]
+  from = "/mercado/palermo"
+  to = "/mercado-palermo.html"
+  status = 200
+
 # Barrios privados
 [[redirects]]
   from = "/mercado/barrios-privados/san-sebastian"
